@@ -53,7 +53,7 @@ test("saving an edited event replaces its original row instead of adding another
 
 test("cultivation editing treats a copied canonical name as no alias", () => {
   const body = functionBody("loadEventEditor");
-  assert.match(body, /CULTIVATION_LEVELS\.some/);
+  assert.match(body, /trackLevels\(trackIdOf\(record\)\)\.some/);
   assert.match(body, /isCanonicalCultivationName\?"":record\.value/);
   assert.match(functionBody("buildEventRecord"), /previous\?\.initial===true&&type==="cultivation"/);
 });
