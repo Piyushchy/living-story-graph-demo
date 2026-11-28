@@ -1109,3 +1109,28 @@ body.show-chapter-refs .prose-chapter-ref.sentence-cite:hover:has(.chapter-citat
 .order-moment-actions{display:flex;gap:5px;align-items:center}
 .order-moment-up,.order-moment-down{padding:4px 8px;border:1px solid #2a3a4e;border-radius:7px;background:#0e1725;color:#9fb6cc;font:inherit;font-size:11px;cursor:pointer}
 .order-moment-up:hover,.order-moment-down:hover{border-color:#6de0d5;color:#dff3ff}
+
+/* Story setup */
+.setup-card [hidden]{display:none!important}
+.setup-templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.setup-templates .form-actions{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start;margin:0}
+.setup-section{border:1px solid var(--border);border-radius:10px;margin-top:8px;padding:0 12px;background:var(--panel-2)}
+.setup-section[open]{padding-bottom:12px}
+.setup-section>summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:13px}
+.setup-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.setup-word{display:grid;gap:7px;align-content:start;border:1px solid var(--border);border-radius:9px;padding:10px;background:var(--panel)}
+.setup-word small{color:var(--muted);font-size:11px}
+.setup-check{display:flex;align-items:center;gap:7px;font-size:12px;min-width:0}
+.setup-check input{width:auto;flex:0 0 auto;margin:0}
+.setup-rows{display:grid;gap:8px;margin:8px 0}
+.setup-row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end;border:1px solid var(--border);border-radius:9px;padding:9px;background:var(--panel)}
+.setup-row>.field{flex:1 1 160px}
+.setup-row>.setup-colour{flex:0 0 86px}
+.setup-row>.setup-check{align-self:center}
+.setup-row-actions{display:flex;gap:5px;margin-left:auto}
+.setup-card input[type=color]{width:100%;min-width:44px;height:38px;padding:3px;cursor:pointer}
+.setup-actions{display:grid;gap:6px;margin-top:8px}
+.setup-action{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px;gap:9px;align-items:center}
+.setup-action input:not([type]),.setup-action [data-action-label]{width:100%;min-width:0}
+.setup-save{margin-top:12px}
+@media (max-width:620px){.setup-templates{grid-template-columns:minmax(0,1fr)}.setup-action{grid-template-columns:minmax(0,1fr) 52px}.setup-action>.setup-check{grid-column:1/-1}}

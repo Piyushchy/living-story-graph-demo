@@ -16,7 +16,7 @@ function functionBody(name) {
 
 function sandbox(dataValue) {
   const helperSource = [
-    "var dataVersion=0,missingChapterLinksCache=null;",
+    "var dataVersion=0,missingChapterLinksCache=null,T=value=>value;",
     functionBody("escapeHtml"),
     functionBody("safeExternalUrl"),
     functionBody("validChapter"),
@@ -429,7 +429,8 @@ test("a node can be dragged from anywhere on it, including from its own name —
 
 function locationView({ entities, parents, expanded = [], visible }) {
   const helperSource = [
-    source.match(/^const LOCATION_ROOT_TYPE=.*$/m)[0],
+    "var activeSetup={placeTiers:[{name:'Realm',top:true}]};",
+    functionBody("isWidestPlace"),
     source.match(/^const LOCATION_TIER_RADIUS=.*$/m)[0],
     "var ENTITIES=new Map(__entities.map(item=>[item.id,item]));",
     "function entity(id){return ENTITIES.get(id)||null;}",
@@ -1546,7 +1547,7 @@ test("a place known only to be inside a realm can later be placed exactly, witho
   assert.match(functionBody("buildDrillView"), /while\(true\)\{const parent=parentOfRaw\(cursor\);if\(!parent\|\|seen\.has\(parent\)\)break;/, "and the walk up cannot loop, whatever order the statements arrive in");
   assert.match(source, /if\(type==="location_parent"&&source\.id===location\.id\)\{toast\("A location cannot contain itself"\)/);
   assert.match(source, /if\(type==="location_parent"&&action!=="remove"&&locationLineage\(location\.id,derive\(chapter\)\)\.includes\(source\.id\)\)\{toast\("That would create a circular location hierarchy"\)/);
-  assert.match(source, /String\(source\.locationType\|\|""\)===LOCATION_ROOT_TYPE\)\{toast\("A realm is the widest place the graph draws/);
+  assert.match(source, /isWidestPlace\(String\(source\.locationType\|\|""\)\)\)\{toast\("A widest place level is the widest the graph draws/);
 });
 
 test("a group holds its own places, rather than an invented place standing in for it", () => {
